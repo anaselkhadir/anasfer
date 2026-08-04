@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #0b0b0c;
+  --color-graphite: #131317;
+  --color-panel: #1a1a1f;
+  --color-iron: #26262c;
+  --color-steel: #8b909a;
+  --color-fog: #c7cad1;
+  --color-bone: #f2f2ef;
+  --color-ember: #ff4d00;
+
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-bone);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: var(--color-void);
+}
+
+/* Engineering hairline scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-iron);
+  border: 3px solid var(--color-void);
+  border-radius: 999px;
+}
+
+/* Wide, engineered display type */
+.display {
+  font-variation-settings: "wdth" 122;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.display-outline {
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-steel) 55%, transparent);
+  color: transparent;
+}
+
+/* Film grain over everything, cheap: fixed + pointer-events-none */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Hairline used across the site */
+.hairline {
+  border-color: color-mix(in srgb, var(--color-bone) 9%, transparent);
+}
+
+.glass {
+  background: color-mix(in srgb, var(--color-graphite) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-bone) 10%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-bone) 7%, transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--color-graphite);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
